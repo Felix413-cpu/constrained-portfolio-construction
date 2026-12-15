@@ -79,13 +79,15 @@ def main() -> int:
     if not config_path.exists():
         raise SystemExit(f"[run_all] config not found: {config_path}")
 
-    # Output layout: the outputs directory sits next to the config file, so
+    # Output layout: the outputs directory is the one committed to the repo, so
     #   data/config.json                -> <repo>/outputs
     #   examples/fresh_case/config.json -> <repo>/examples/fresh_case/outputs
     # A fresh case therefore never overwrites the base results. An explicit
     # --output-dir always wins.
     if args.output_dir:
         out_dir = Path(args.output_dir).resolve()
+    elif config_path.parent.name == "data" and config_path.parent.parent == REPO_ROOT:
+        out_dir = (REPO_ROOT / "outputs").resolve()
     else:
         out_dir = (config_path.parent / "outputs").resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
