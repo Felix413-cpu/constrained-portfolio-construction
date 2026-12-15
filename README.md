@@ -178,7 +178,31 @@ scripts/check.py                 check agent (independent verification)
 scripts/make_figures.py          figures + LaTeX tables from saved outputs
 scripts/common.py                shared return/risk conventions
 skills/portfolio-construction/SKILL.md    reusable Skill definition
+evidence/                        4 evidence screenshots (data / optimise / check / fresh run)
+publish_to_github.sh            one-command publish helper (see below)
 ```
+
+---
+
+## Publishing this repository
+
+`publish_to_github.sh` sets the remote and pushes `main` in one step:
+
+```bash
+./publish_to_github.sh
+```
+
+It expects an **empty public repository** named
+`constrained-portfolio-construction` to exist under
+`https://github.com/Felix413-cpu` first (do not initialise it with a README,
+or the first push is rejected as non-fast-forward). If GitHub asks for
+credentials, use a Personal Access Token with the `repo` scope as the
+password.
+
+> The automation that prepared this project (the WorkBuddy GitHub connector)
+> is installed with read-only scope on the GitHub App, so it can inspect a
+> repository but cannot create or write to one. The script exists because that
+> final step needs a signed-in human being.
 
 ---
 
