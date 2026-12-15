@@ -1,0 +1,571 @@
+{
+ "base": {
+  "weights_pct": {
+   "AAPL": 5.0,
+   "MSFT": 5.0,
+   "GOOGL": 28.49,
+   "AMZN": 5.0,
+   "JPM": 26.51,
+   "XOM": 30.0
+  },
+  "metrics": {
+   "Optimized": {
+    "ann_return": 0.222453,
+    "ann_vol": 0.170532,
+    "sharpe": 1.036801,
+    "max_weight": 0.3
+   },
+   "Equal-Weight": {
+    "ann_return": 0.178715,
+    "ann_vol": 0.179095,
+    "sharpe": 0.789352,
+    "max_weight": 0.166667
+   },
+   "Buy & Hold": {
+    "ann_return": 0.184112,
+    "ann_vol": 0.174324,
+    "sharpe": 0.82569,
+    "max_weight": 0.394511
+   },
+   "AAPL": {
+    "ann_return": 0.111262,
+    "ann_vol": 0.251904,
+    "sharpe": 0.383023,
+    "max_weight": 1.0
+   },
+   "MSFT": {
+    "ann_return": 0.105411,
+    "ann_vol": 0.224593,
+    "sharpe": 0.377606,
+    "max_weight": 1.0
+   },
+   "GOOGL": {
+    "ann_return": 0.214417,
+    "ann_vol": 0.292072,
+    "sharpe": 0.677611,
+    "max_weight": 1.0
+   },
+   "AMZN": {
+    "ann_return": 0.078818,
+    "ann_vol": 0.33529,
+    "sharpe": 0.270457,
+    "max_weight": 1.0
+   },
+   "JPM": {
+    "ann_return": 0.21972,
+    "ann_vol": 0.25324,
+    "sharpe": 0.75512,
+    "max_weight": 1.0
+   },
+   "XOM": {
+    "ann_return": 0.215528,
+    "ann_vol": 0.254308,
+    "sharpe": 0.735726,
+    "max_weight": 1.0
+   }
+  },
+  "trades": [
+   {
+    "ticker": "AAPL",
+    "optimized": 0.05,
+    "equal_weight": 0.1667,
+    "delta": -0.1167,
+    "action": "sell"
+   },
+   {
+    "ticker": "MSFT",
+    "optimized": 0.05,
+    "equal_weight": 0.1667,
+    "delta": -0.1167,
+    "action": "sell"
+   },
+   {
+    "ticker": "GOOGL",
+    "optimized": 0.2849,
+    "equal_weight": 0.1667,
+    "delta": 0.1182,
+    "action": "buy"
+   },
+   {
+    "ticker": "AMZN",
+    "optimized": 0.05,
+    "equal_weight": 0.1667,
+    "delta": -0.1167,
+    "action": "sell"
+   },
+   {
+    "ticker": "JPM",
+    "optimized": 0.2651,
+    "equal_weight": 0.1667,
+    "delta": 0.0984,
+    "action": "buy"
+   },
+   {
+    "ticker": "XOM",
+    "optimized": 0.3,
+    "equal_weight": 0.1667,
+    "delta": 0.1333,
+    "action": "buy"
+   }
+  ],
+  "feasibility": [
+   {
+    "constraint": "weights sum to 1",
+    "required": "= 1.0",
+    "actual": "1.000000",
+    "status": "Pass"
+   },
+   {
+    "constraint": "min single-asset weight",
+    "required": ">= 0.0500",
+    "actual": "0.0500 (AAPL)",
+    "status": "Pass"
+   },
+   {
+    "constraint": "max single-asset weight",
+    "required": "<= 0.3000",
+    "actual": "0.3000 (XOM)",
+    "status": "Pass"
+   },
+   {
+    "constraint": "target volatility",
+    "required": "<= 0.1800",
+    "actual": "0.1705",
+    "status": "Pass"
+   }
+  ],
+  "stress": {
+   "vol_band_0.12_0.14": {
+    "status": "infeasible",
+    "vol_band": [
+     0.12,
+     0.14
+    ],
+    "min_vol_achievable": 0.15717399547698124,
+    "min_vol_weights": {
+     "AAPL": 0.0987,
+     "MSFT": 0.3,
+     "GOOGL": 0.1189,
+     "AMZN": 0.05,
+     "JPM": 0.1324,
+     "XOM": 0.3
+    },
+    "message": "no feasible portfolio within the vol band: minimum achievable annualised vol = 0.1572 > 0.1400"
+   }
+  },
+  "n_months": 48,
+  "sample": [
+   "2022-01-03",
+   "2025-12-31"
+  ],
+  "min_vol_achievable": 0.15717399547698124
+ },
+ "sensitivity": [
+  {
+   "parameter": "risk_free_rate",
+   "value": 0.02,
+   "sharpe": 1.154083,
+   "ann_vol": 0.170526
+  },
+  {
+   "parameter": "risk_free_rate",
+   "value": 0.03,
+   "sharpe": 1.095442,
+   "ann_vol": 0.170529
+  },
+  {
+   "parameter": "risk_free_rate",
+   "value": 0.04,
+   "sharpe": 1.036801,
+   "ann_vol": 0.170532
+  },
+  {
+   "parameter": "risk_free_rate",
+   "value": 0.05,
+   "sharpe": 0.978162,
+   "ann_vol": 0.170536
+  },
+  {
+   "parameter": "min_weight",
+   "value": 0.02,
+   "sharpe": 1.061216,
+   "ann_vol": 0.171222
+  },
+  {
+   "parameter": "min_weight",
+   "value": 0.05,
+   "sharpe": 1.036801,
+   "ann_vol": 0.170532
+  },
+  {
+   "parameter": "min_weight",
+   "value": 0.1,
+   "sharpe": 0.96786,
+   "ann_vol": 0.166476
+  },
+  {
+   "parameter": "max_weight",
+   "value": 0.2,
+   "sharpe": 0.906274,
+   "ann_vol": 0.166855
+  },
+  {
+   "parameter": "max_weight",
+   "value": 0.3,
+   "sharpe": 1.036801,
+   "ann_vol": 0.170532
+  },
+  {
+   "parameter": "max_weight",
+   "value": 0.4,
+   "sharpe": 1.054979,
+   "ann_vol": 0.167118
+  },
+  {
+   "parameter": "max_weight",
+   "value": 0.5,
+   "sharpe": 1.05514,
+   "ann_vol": 0.167044
+  }
+ ],
+ "oos": [
+  {
+   "strategy": "max-sharpe (in-sample fit)",
+   "is_ann_return": 0.142954,
+   "is_ann_vol": 0.203581,
+   "is_sharpe": 0.560561,
+   "oos_ann_return": 0.241054,
+   "oos_ann_vol": 0.105559,
+   "oos_sharpe": 1.735026
+  },
+  {
+   "strategy": "equal-weight",
+   "is_ann_return": 0.08362,
+   "is_ann_vol": 0.227727,
+   "is_sharpe": 0.287901,
+   "oos_ann_return": 0.282154,
+   "oos_ann_vol": 0.11263,
+   "oos_sharpe": 1.928222
+  },
+  {
+   "strategy": "min-variance (in-sample fit)",
+   "is_ann_return": 0.134402,
+   "is_ann_vol": 0.199994,
+   "is_sharpe": 0.529846,
+   "oos_ann_return": 0.253223,
+   "oos_ann_vol": 0.102219,
+   "oos_sharpe": 1.885852
+  }
+ ],
+ "cost": [
+  {
+   "one_way_cost_bps": 5,
+   "one_way_turnover": 0.35,
+   "drag_on_initial_wealth": 0.000175,
+   "gross_cagr": 0.222453,
+   "net_cagr_year1": 0.222239
+  },
+  {
+   "one_way_cost_bps": 10,
+   "one_way_turnover": 0.35,
+   "drag_on_initial_wealth": 0.00035,
+   "gross_cagr": 0.222453,
+   "net_cagr_year1": 0.222025
+  },
+  {
+   "one_way_cost_bps": 20,
+   "one_way_turnover": 0.35,
+   "drag_on_initial_wealth": 0.0007,
+   "gross_cagr": 0.222453,
+   "net_cagr_year1": 0.221597
+  }
+ ],
+ "method": [
+  {
+   "method": "max-sharpe (primary)",
+   "ann_return": 0.2225,
+   "ann_return_arith": 0.2168,
+   "ann_vol": 0.1705,
+   "sharpe": 1.0368,
+   "weights": {
+    "AAPL": 0.05,
+    "MSFT": 0.05,
+    "GOOGL": 0.2849,
+    "AMZN": 0.05,
+    "JPM": 0.2651,
+    "XOM": 0.3
+   }
+  },
+  {
+   "method": "min-variance",
+   "ann_return": 0.1867,
+   "ann_return_arith": 0.1845,
+   "ann_vol": 0.1572,
+   "sharpe": 0.9193,
+   "weights": {
+    "AAPL": 0.0987,
+    "MSFT": 0.3,
+    "GOOGL": 0.1189,
+    "AMZN": 0.05,
+    "JPM": 0.1324,
+    "XOM": 0.3
+   }
+  },
+  {
+   "method": "equal-weight",
+   "ann_return": 0.1787,
+   "ann_return_arith": 0.1814,
+   "ann_vol": 0.1791,
+   "sharpe": 0.7894,
+   "weights": {
+    "AAPL": 0.1667,
+    "MSFT": 0.1667,
+    "GOOGL": 0.1667,
+    "AMZN": 0.1667,
+    "JPM": 0.1667,
+    "XOM": 0.1667
+   }
+  }
+ ],
+ "fresh": {
+  "meta": {
+   "retrieval_time_utc": "2026-12-15T07:37:50Z",
+   "start_date": "2023-01-01",
+   "end_date": "2025-12-31",
+   "tickers": [
+    "NVDA",
+    "META",
+    "TSLA",
+    "NFLX",
+    "AMD"
+   ],
+   "price_field": "adj_close (Yahoo adjusted close, dividends and splits adjusted)",
+   "interval": "1d",
+   "per_ticker": {
+    "NVDA": {
+     "rows": 752,
+     "missing_values": 0,
+     "exchange": "NMS",
+     "currency": "USD",
+     "events": [
+      "dividends",
+      "splits"
+     ],
+     "splits": 1,
+     "first_date": "2023-01-03",
+     "last_date": "2025-12-31",
+     "fallback": null,
+     "source": "yahoo_finance_chart_api"
+    },
+    "META": {
+     "rows": 752,
+     "missing_values": 0,
+     "exchange": "NMS",
+     "currency": "USD",
+     "events": [
+      "dividends"
+     ],
+     "splits": 0,
+     "first_date": "2023-01-03",
+     "last_date": "2025-12-31",
+     "fallback": null,
+     "source": "yahoo_finance_chart_api"
+    },
+    "TSLA": {
+     "rows": 752,
+     "missing_values": 0,
+     "exchange": "NMS",
+     "currency": "USD",
+     "events": [],
+     "splits": 0,
+     "first_date": "2023-01-03",
+     "last_date": "2025-12-31",
+     "fallback": null,
+     "source": "yahoo_finance_chart_api"
+    },
+    "NFLX": {
+     "rows": 752,
+     "missing_values": 0,
+     "exchange": "NMS",
+     "currency": "USD",
+     "events": [
+      "splits"
+     ],
+     "splits": 1,
+     "first_date": "2023-01-03",
+     "last_date": "2025-12-31",
+     "fallback": null,
+     "source": "yahoo_finance_chart_api"
+    },
+    "AMD": {
+     "rows": 752,
+     "missing_values": 0,
+     "exchange": "NMS",
+     "currency": "USD",
+     "events": [],
+     "splits": 0,
+     "first_date": "2023-01-03",
+     "last_date": "2025-12-31",
+     "fallback": null,
+     "source": "yahoo_finance_chart_api"
+    }
+   },
+   "checks": [
+    {
+     "check": "drop all-empty rows",
+     "rows_before": 752,
+     "rows_after": 752
+    },
+    {
+     "check": "drop rows with any missing ticker (inner join)",
+     "rows_dropped": 0,
+     "rows_kept": 752
+    },
+    {
+     "check": "non-positive or non-finite prices",
+     "result": "PASS"
+    },
+    {
+     "check": "duplicate dates",
+     "count": 0,
+     "result": "PASS"
+    },
+    {
+     "check": "single-day move > 50% (flagged, not modified)",
+     "count": 0,
+     "examples": [],
+     "result": "PASS"
+    }
+   ],
+   "missing_per_ticker_before_drop": {
+    "NVDA": 0,
+    "META": 0,
+    "TSLA": 0,
+    "NFLX": 0,
+    "AMD": 0
+   },
+   "coverage": {
+    "first_date": "2023-01-03",
+    "last_date": "2025-12-31",
+    "trading_days": 752,
+    "expected_min": 250,
+    "days_per_year": {
+     "2023": 250,
+     "2024": 252,
+     "2025": 250
+    }
+   },
+   "result": "PASS"
+  },
+  "weights_pct": {
+   "NVDA": 10.0,
+   "META": 35.0,
+   "TSLA": 10.0,
+   "NFLX": 35.0,
+   "AMD": 10.0
+  },
+  "metrics": {
+   "0": {
+    "portfolio": "Optimized",
+    "ann_return": 0.724004,
+    "ann_vol": 0.281948,
+    "sharpe": 1.945753,
+    "max_weight": 0.35
+   },
+   "1": {
+    "portfolio": "Equal-Weight",
+    "ann_return": 0.805305,
+    "ann_vol": 0.319923,
+    "sharpe": 1.895998,
+    "max_weight": 0.2
+   },
+   "2": {
+    "portfolio": "Buy & Hold",
+    "ann_return": 1.043893,
+    "ann_vol": 0.377872,
+    "sharpe": 1.989116,
+    "max_weight": 0.512139
+   },
+   "3": {
+    "portfolio": "NVDA",
+    "ann_return": 1.353824,
+    "ann_vol": 0.453927,
+    "sharpe": 2.05663,
+    "max_weight": 1.0
+   },
+   "4": {
+    "portfolio": "META",
+    "ann_return": 0.746654,
+    "ann_vol": 0.338011,
+    "sharpe": 1.712976,
+    "max_weight": 1.0
+   },
+   "5": {
+    "portfolio": "TSLA",
+    "ann_return": 0.608319,
+    "ann_vol": 0.638768,
+    "sharpe": 0.97319,
+    "max_weight": 1.0
+   },
+   "6": {
+    "portfolio": "NFLX",
+    "ann_return": 0.470358,
+    "ann_vol": 0.343117,
+    "sharpe": 1.172344,
+    "max_weight": 1.0
+   },
+   "7": {
+    "portfolio": "AMD",
+    "ann_return": 0.495573,
+    "ann_vol": 0.558699,
+    "sharpe": 0.88851,
+    "max_weight": 1.0
+   }
+  },
+  "feasibility": [
+   {
+    "constraint": "weights sum to 1",
+    "required": "= 1.0",
+    "actual": "1.000000",
+    "status": "Pass"
+   },
+   {
+    "constraint": "min single-asset weight",
+    "required": ">= 0.1000",
+    "actual": "0.1000 (NVDA)",
+    "status": "Pass"
+   },
+   {
+    "constraint": "max single-asset weight",
+    "required": "<= 0.3500",
+    "actual": "0.3500 (META)",
+    "status": "Pass"
+   },
+   {
+    "constraint": "target volatility",
+    "required": "<= 0.2500",
+    "actual": "0.2819 (min achievable 0.2819)",
+    "status": "Review"
+   }
+  ],
+  "stress": {
+   "vol_band_0.12_0.13": {
+    "status": "infeasible",
+    "vol_band": [
+     0.12,
+     0.13
+    ],
+    "min_vol_achievable": 0.2819477915444164,
+    "min_vol_weights": {
+     "NVDA": 0.1,
+     "META": 0.35,
+     "TSLA": 0.1,
+     "NFLX": 0.35,
+     "AMD": 0.1
+    },
+    "message": "no feasible portfolio within the vol band: minimum achievable annualised vol = 0.2819 > 0.1300"
+   }
+  },
+  "min_vol_achievable": 0.2819477915444164
+ }
+}

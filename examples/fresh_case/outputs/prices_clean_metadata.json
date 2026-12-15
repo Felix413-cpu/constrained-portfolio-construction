@@ -1,0 +1,129 @@
+{
+  "retrieval_time_utc": "2026-12-15T07:37:50Z",
+  "start_date": "2023-01-01",
+  "end_date": "2025-12-31",
+  "tickers": [
+    "NVDA",
+    "META",
+    "TSLA",
+    "NFLX",
+    "AMD"
+  ],
+  "price_field": "adj_close (Yahoo adjusted close, dividends and splits adjusted)",
+  "interval": "1d",
+  "per_ticker": {
+    "NVDA": {
+      "rows": 752,
+      "missing_values": 0,
+      "exchange": "NMS",
+      "currency": "USD",
+      "events": [
+        "dividends",
+        "splits"
+      ],
+      "splits": 1,
+      "first_date": "2023-01-03",
+      "last_date": "2025-12-31",
+      "fallback": null,
+      "source": "yahoo_finance_chart_api"
+    },
+    "META": {
+      "rows": 752,
+      "missing_values": 0,
+      "exchange": "NMS",
+      "currency": "USD",
+      "events": [
+        "dividends"
+      ],
+      "splits": 0,
+      "first_date": "2023-01-03",
+      "last_date": "2025-12-31",
+      "fallback": null,
+      "source": "yahoo_finance_chart_api"
+    },
+    "TSLA": {
+      "rows": 752,
+      "missing_values": 0,
+      "exchange": "NMS",
+      "currency": "USD",
+      "events": [],
+      "splits": 0,
+      "first_date": "2023-01-03",
+      "last_date": "2025-12-31",
+      "fallback": null,
+      "source": "yahoo_finance_chart_api"
+    },
+    "NFLX": {
+      "rows": 752,
+      "missing_values": 0,
+      "exchange": "NMS",
+      "currency": "USD",
+      "events": [
+        "splits"
+      ],
+      "splits": 1,
+      "first_date": "2023-01-03",
+      "last_date": "2025-12-31",
+      "fallback": null,
+      "source": "yahoo_finance_chart_api"
+    },
+    "AMD": {
+      "rows": 752,
+      "missing_values": 0,
+      "exchange": "NMS",
+      "currency": "USD",
+      "events": [],
+      "splits": 0,
+      "first_date": "2023-01-03",
+      "last_date": "2025-12-31",
+      "fallback": null,
+      "source": "yahoo_finance_chart_api"
+    }
+  },
+  "checks": [
+    {
+      "check": "drop all-empty rows",
+      "rows_before": 752,
+      "rows_after": 752
+    },
+    {
+      "check": "drop rows with any missing ticker (inner join)",
+      "rows_dropped": 0,
+      "rows_kept": 752
+    },
+    {
+      "check": "non-positive or non-finite prices",
+      "result": "PASS"
+    },
+    {
+      "check": "duplicate dates",
+      "count": 0,
+      "result": "PASS"
+    },
+    {
+      "check": "single-day move > 50% (flagged, not modified)",
+      "count": 0,
+      "examples": [],
+      "result": "PASS"
+    }
+  ],
+  "missing_per_ticker_before_drop": {
+    "NVDA": 0,
+    "META": 0,
+    "TSLA": 0,
+    "NFLX": 0,
+    "AMD": 0
+  },
+  "coverage": {
+    "first_date": "2023-01-03",
+    "last_date": "2025-12-31",
+    "trading_days": 752,
+    "expected_min": 250,
+    "days_per_year": {
+      "2023": 250,
+      "2024": 252,
+      "2025": 250
+    }
+  },
+  "result": "PASS"
+}

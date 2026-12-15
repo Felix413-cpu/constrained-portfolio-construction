@@ -1,0 +1,36 @@
+{
+  "optimizer_status": "feasible",
+  "n_monthly_periods": 48,
+  "sample_start": "2022-01-03",
+  "sample_end": "2025-12-31",
+  "constraints": {
+    "min_weight": 0.05,
+    "max_weight": 0.3,
+    "target_volatility": 0.18,
+    "risk_free_rate": 0.04
+  },
+  "optimized_realised_vol": 0.17053242744318847,
+  "min_vol_achievable": 0.15717409164412205,
+  "stress": {
+    "vol_band_0.12_0.14": {
+      "status": "infeasible",
+      "vol_band": [
+        0.12,
+        0.14
+      ],
+      "min_vol_achievable": 0.15717409164412205,
+      "min_vol_weights": {
+        "AAPL": 0.0987,
+        "MSFT": 0.3,
+        "GOOGL": 0.1189,
+        "AMZN": 0.05,
+        "JPM": 0.1324,
+        "XOM": 0.3
+      },
+      "message": "no feasible portfolio within the vol band: minimum achievable annualised vol = 0.1572 > 0.1400"
+    }
+  },
+  "metrics_markdown": "| portfolio    |   ann_return |   ann_vol |   sharpe |   max_weight |\n|:-------------|-------------:|----------:|---------:|-------------:|\n| Optimized    |       0.2225 |    0.1705 |   1.0368 |       0.3    |\n| Equal-Weight |       0.1787 |    0.1791 |   0.7894 |       0.1667 |\n| Buy & Hold   |       0.1841 |    0.1743 |   0.8257 |       0.3945 |\n| AAPL         |       0.1113 |    0.2519 |   0.383  |       1      |\n| MSFT         |       0.1054 |    0.2246 |   0.3776 |       1      |\n| GOOGL        |       0.2144 |    0.2921 |   0.6776 |       1      |\n| AMZN         |       0.0788 |    0.3353 |   0.2705 |       1      |\n| JPM          |       0.2197 |    0.2532 |   0.7551 |       1      |\n| XOM          |       0.2155 |    0.2543 |   0.7357 |       1      |",
+  "weights_markdown": "|       |      0 |\n|:------|-------:|\n| AAPL  | 0.05   |\n| MSFT  | 0.05   |\n| GOOGL | 0.2849 |\n| AMZN  | 0.05   |\n| JPM   | 0.2651 |\n| XOM   | 0.3    |",
+  "feasibility_markdown": "| constraint              | required   | actual        | status   |\n|:------------------------|:-----------|:--------------|:---------|\n| weights sum to 1        | = 1.0      | 1.000000      | Pass     |\n| min single-asset weight | >= 0.0500  | 0.0500 (AAPL) | Pass     |\n| max single-asset weight | <= 0.3000  | 0.3000 (XOM)  | Pass     |\n| target volatility       | <= 0.1800  | 0.1705        | Pass     |"
+}

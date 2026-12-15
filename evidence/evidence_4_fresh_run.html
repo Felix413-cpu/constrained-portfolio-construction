@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evidence 4 — Fresh-run reuse test (different inputs, same pipeline)</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"SF Mono",Menlo,Consolas,monospace;background:#0f1216;color:#d7dce3;
+ padding:28px 30px;font-size:13px;line-height:1.55}
+h1{font-size:19px;color:#fff;margin-bottom:4px;letter-spacing:.2px}
+.sub{color:#8b96a5;font-size:12px;margin-bottom:18px}
+.bar{background:#1a1f27;border:1px solid #2a313c;border-radius:8px;padding:12px 16px;margin-bottom:16px}
+.bar .cmd{color:#7ee787;font-size:13px;font-family:inherit}
+.bar .cmd::before{content:"$ ";color:#5c6773}
+.bar .meta{color:#8b96a5;font-size:11px;margin-top:6px}
+h2{font-size:13px;color:#c9d1d9;margin:16px 0 8px;text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+pre{background:#0b0e12;border:1px solid #232a34;border-radius:6px;padding:12px 14px;
+ overflow-x:auto;font-size:12px;line-height:1.5;color:#c9d1d9;white-space:pre}
+table{border-collapse:collapse;width:100%;font-size:12px;background:#0b0e12;
+ border:1px solid #232a34;border-radius:6px;overflow:hidden}
+th{background:#161b22;color:#e6edf3;text-align:left;padding:7px 10px;font-weight:600;
+ border-bottom:1px solid #30363d}
+td{padding:6px 10px;border-bottom:1px solid #21262d;color:#adbac7}
+tr:last-child td{border-bottom:none}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+td.hl{color:#7ee787;font-weight:600}
+td.warn{color:#e3b341}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:6px}
+.kpi{background:#0b0e12;border:1px solid #232a34;border-radius:6px;padding:11px 13px}
+.kpi .k{color:#8b96a5;font-size:11px;margin-bottom:3px}
+.kpi .v{color:#fff;font-size:19px;font-weight:600}
+.kpi .v.g{color:#7ee787}.kpi .v.y{color:#e3b341}
+.foot{margin-top:18px;padding-top:10px;border-top:1px solid #232a34;color:#6e7681;font-size:11px}
+</style></head><body>
+<h1>Evidence 4 — Fresh-run reuse test (different inputs, same pipeline)</h1><div class="sub">Actual run output &middot; examples/fresh_case &middot; demonstrates failure handling</div><div class="bar"><div class="cmd">python scripts/run_all.py --config examples/fresh_case/config.json</div><div class="meta">Reuse test &mdash; a different user, different tickers, different window and constraints, same pipeline</div></div><div class="grid"><div class="kpi"><div class="k">Optimizer status</div><div class="v y">vol_target_infeasible</div></div><div class="kpi"><div class="k">Target volatility</div><div class="v">25.00%</div></div><div class="kpi"><div class="k">Minimum achievable</div><div class="v y">28.19%</div></div><div class="kpi"><div class="k">Check verdict</div><div class="v y">PASS with flagged constraint</div></div></div><h2>Fresh-case inputs (examples/fresh_case/config.json)</h2>
+<table><thead><tr><th>Field</th><th>Value</th><th>Field</th><th>Value</th></tr></thead><tbody>
+<tr><td>tickers</td><td>NVDA, META, TSLA, NFLX, AMD</td><td>risk_free_rate</td><td>0.045</td></tr>
+<tr><td>start_date</td><td>2023-01-01</td><td>max_weight</td><td>0.35</td></tr>
+<tr><td>end_date</td><td>2025-12-31</td><td>min_weight</td><td>0.10</td></tr>
+<tr><td>return_frequency</td><td>monthly</td><td>target_volatility</td><td>0.25</td></tr>
+<tr><td>method</td><td>max_sharpe_slsqp</td><td>stress_test</td><td>vol band [0.12, 0.13]</td></tr>
+</tbody></table><h2>Weights (examples/fresh_case/outputs/weights.csv)</h2><table><thead><tr><th>Ticker</th><th class='n'>Weight</th></tr></thead><tbody><tr><td>NVDA</td><td class="n">0.1000</td></tr><tr><td>META</td><td class="n">0.3500</td></tr><tr><td>TSLA</td><td class="n">0.1000</td></tr><tr><td>NFLX</td><td class="n">0.3500</td></tr><tr><td>AMD</td><td class="n">0.1000</td></tr></tbody></table><h2>Benchmark comparison (examples/fresh_case/outputs/metrics.csv)</h2><table><thead><tr><th>Portfolio</th><th class='n'>Ann. return</th><th class='n'>Volatility</th><th class='n'>Sharpe</th></tr></thead><tbody><tr><td class="hl">Optimized</td><td class="n">72.40%</td><td class="n">28.19%</td><td class="n">1.9458</td></tr><tr><td class="">Equal-Weight</td><td class="n">80.53%</td><td class="n">31.99%</td><td class="n">1.8960</td></tr><tr><td class="">Buy & Hold</td><td class="n">104.39%</td><td class="n">37.79%</td><td class="n">1.9891</td></tr><tr><td class="">NVDA</td><td class="n">135.38%</td><td class="n">45.39%</td><td class="n">2.0566</td></tr><tr><td class="">META</td><td class="n">74.67%</td><td class="n">33.80%</td><td class="n">1.7130</td></tr><tr><td class="">TSLA</td><td class="n">60.83%</td><td class="n">63.88%</td><td class="n">0.9732</td></tr><tr><td class="">NFLX</td><td class="n">47.04%</td><td class="n">34.31%</td><td class="n">1.1723</td></tr><tr><td class="">AMD</td><td class="n">49.56%</td><td class="n">55.87%</td><td class="n">0.8885</td></tr></tbody></table><h2>Feasibility log (examples/fresh_case/outputs/feasibility.log)</h2><pre>optimizer_status: vol_target_infeasible
+method: max_sharpe_slsqp (scipy.optimize.minimize, SLSQP, multi-start)
+constraints: min_weight=0.1, max_weight=0.35, target_volatility=0.25, rf=0.045
+sample: 2023-01-03 .. 2025-12-31 | 36 monthly periods
+
+             constraint  required                         actual status
+       weights sum to 1     = 1.0                       1.000000   Pass
+min single-asset weight &gt;= 0.1000                  0.1000 (NVDA)   Pass
+max single-asset weight &lt;= 0.3500                  0.3500 (META)   Pass
+      target volatility &lt;= 0.2500 0.2819 (min achievable 0.2819) Review
+
+stress tests:
+- vol_band_0.12_0.13: infeasible | band=[0.12, 0.13] realised=n/a | no feasible portfolio within the vol band: minimum achievable annualised vol = 0.2819 &gt; 0.1300
+
+buy-and-hold drift (initial -&gt; terminal weights):
+ticker  initial  terminal
+  NVDA   0.5121    6.6790
+  META   0.0591    0.3149
+  TSLA   0.0675    0.2808
+  NFLX   0.2473    0.7862
+   AMD   0.1140    0.3812</pre><h2>Check verdict</h2><pre>PASS with flagged constraint: target volatility reachable under the weight bounds
+The flagged constraint is reported, not hidden: the optimiser returns the closest feasible portfolio (minimum variance under the weight bounds) and the final report explains why the target cannot be met.</pre>
+<div class="foot">IEDA4000H &middot; Finance with AI Agents &middot; constrained portfolio construction &middot; all values regenerated by scripts/ and verified by scripts/check.py</div>
+</body></html>

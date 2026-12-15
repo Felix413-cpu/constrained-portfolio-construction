@@ -1,0 +1,15 @@
+{
+  "tickers": ["AAPL", "MSFT", "GOOGL", "AMZN", "JPM", "XOM"],
+  "start_date": "2022-01-01",
+  "end_date": "2025-12-31",
+  "risk_free_rate": 0.04,
+  "constraints": {
+    "max_weight": 0.20,
+    "min_weight": 0.05,
+    "target_volatility": 0.18
+  },
+  "benchmark": "equal_weight",
+  "price_adjust": "adj_close",
+  "return_frequency": "monthly",
+  "method": "max_sharpe_slsqp"
+}

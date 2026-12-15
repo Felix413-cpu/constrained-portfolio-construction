@@ -1,0 +1,150 @@
+{
+  "retrieval_time_utc": "2026-12-15T08:24:14Z",
+  "start_date": "2022-01-01",
+  "end_date": "2025-12-31",
+  "tickers": [
+    "AAPL",
+    "MSFT",
+    "GOOGL",
+    "AMZN",
+    "JPM",
+    "XOM"
+  ],
+  "price_field": "adj_close (Yahoo adjusted close, dividends and splits adjusted)",
+  "interval": "1d",
+  "per_ticker": {
+    "AAPL": {
+      "rows": 1003,
+      "missing_values": 0,
+      "exchange": "NMS",
+      "currency": "USD",
+      "events": [
+        "dividends"
+      ],
+      "splits": 0,
+      "first_date": "2022-01-03",
+      "last_date": "2025-12-31",
+      "fallback": null,
+      "source": "yahoo_finance_chart_api"
+    },
+    "MSFT": {
+      "rows": 1003,
+      "missing_values": 0,
+      "exchange": "NMS",
+      "currency": "USD",
+      "events": [
+        "dividends"
+      ],
+      "splits": 0,
+      "first_date": "2022-01-03",
+      "last_date": "2025-12-31",
+      "fallback": null,
+      "source": "yahoo_finance_chart_api"
+    },
+    "GOOGL": {
+      "rows": 1003,
+      "missing_values": 0,
+      "exchange": "NMS",
+      "currency": "USD",
+      "events": [
+        "dividends",
+        "splits"
+      ],
+      "splits": 1,
+      "first_date": "2022-01-03",
+      "last_date": "2025-12-31",
+      "fallback": null,
+      "source": "yahoo_finance_chart_api"
+    },
+    "AMZN": {
+      "rows": 1003,
+      "missing_values": 0,
+      "exchange": "NMS",
+      "currency": "USD",
+      "events": [
+        "splits"
+      ],
+      "splits": 1,
+      "first_date": "2022-01-03",
+      "last_date": "2025-12-31",
+      "fallback": null,
+      "source": "yahoo_finance_chart_api"
+    },
+    "JPM": {
+      "rows": 1003,
+      "missing_values": 0,
+      "exchange": "NYQ",
+      "currency": "USD",
+      "events": [
+        "dividends"
+      ],
+      "splits": 0,
+      "first_date": "2022-01-03",
+      "last_date": "2025-12-31",
+      "fallback": null,
+      "source": "yahoo_finance_chart_api"
+    },
+    "XOM": {
+      "rows": 1003,
+      "missing_values": 0,
+      "exchange": "NYQ",
+      "currency": "USD",
+      "events": [
+        "dividends"
+      ],
+      "splits": 0,
+      "first_date": "2022-01-03",
+      "last_date": "2025-12-31",
+      "fallback": null,
+      "source": "yahoo_finance_chart_api"
+    }
+  },
+  "checks": [
+    {
+      "check": "drop all-empty rows",
+      "rows_before": 1003,
+      "rows_after": 1003
+    },
+    {
+      "check": "drop rows with any missing ticker (inner join)",
+      "rows_dropped": 0,
+      "rows_kept": 1003
+    },
+    {
+      "check": "non-positive or non-finite prices",
+      "result": "PASS"
+    },
+    {
+      "check": "duplicate dates",
+      "count": 0,
+      "result": "PASS"
+    },
+    {
+      "check": "single-day move > 50% (flagged, not modified)",
+      "count": 0,
+      "examples": [],
+      "result": "PASS"
+    }
+  ],
+  "missing_per_ticker_before_drop": {
+    "AAPL": 0,
+    "MSFT": 0,
+    "GOOGL": 0,
+    "AMZN": 0,
+    "JPM": 0,
+    "XOM": 0
+  },
+  "coverage": {
+    "first_date": "2022-01-03",
+    "last_date": "2025-12-31",
+    "trading_days": 1003,
+    "expected_min": 250,
+    "days_per_year": {
+      "2022": 251,
+      "2023": 250,
+      "2024": 252,
+      "2025": 250
+    }
+  },
+  "result": "PASS"
+}

@@ -1,0 +1,5 @@
+constraint,required,actual,status
+weights sum to 1,= 1.0,1.000000,Pass
+min single-asset weight,>= 0.1000,0.1000 (NVDA),Pass
+max single-asset weight,<= 0.3500,0.3500 (META),Pass
+target volatility,<= 0.2500,0.2819 (min achievable 0.2819),Review

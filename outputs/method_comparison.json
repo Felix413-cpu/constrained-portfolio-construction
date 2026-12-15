@@ -1,0 +1,47 @@
+[
+  {
+    "method": "max-sharpe (primary)",
+    "ann_return": 0.2225,
+    "ann_return_arith": 0.2168,
+    "ann_vol": 0.1705,
+    "sharpe": 1.0368,
+    "weights": {
+      "AAPL": 0.05,
+      "MSFT": 0.05,
+      "GOOGL": 0.2849,
+      "AMZN": 0.05,
+      "JPM": 0.2651,
+      "XOM": 0.3
+    }
+  },
+  {
+    "method": "min-variance",
+    "ann_return": 0.1867,
+    "ann_return_arith": 0.1845,
+    "ann_vol": 0.1572,
+    "sharpe": 0.9193,
+    "weights": {
+      "AAPL": 0.0987,
+      "MSFT": 0.3,
+      "GOOGL": 0.1189,
+      "AMZN": 0.05,
+      "JPM": 0.1324,
+      "XOM": 0.3
+    }
+  },
+  {
+    "method": "equal-weight",
+    "ann_return": 0.1787,
+    "ann_return_arith": 0.1814,
+    "ann_vol": 0.1791,
+    "sharpe": 0.7894,
+    "weights": {
+      "AAPL": 0.1667,
+      "MSFT": 0.1667,
+      "GOOGL": 0.1667,
+      "AMZN": 0.1667,
+      "JPM": 0.1667,
+      "XOM": 0.1667
+    }
+  }
+]

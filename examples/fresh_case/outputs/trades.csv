@@ -1,0 +1,6 @@
+ticker,optimized,equal_weight,delta,action
+NVDA,0.1,0.2,-0.1,sell
+META,0.35,0.2,0.15,buy
+TSLA,0.1,0.2,-0.1,sell
+NFLX,0.35,0.2,0.15,buy
+AMD,0.1,0.2,-0.1,sell

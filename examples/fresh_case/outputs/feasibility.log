@@ -1,0 +1,22 @@
+optimizer_status: vol_target_infeasible
+method: max_sharpe_slsqp (scipy.optimize.minimize, SLSQP, multi-start)
+constraints: min_weight=0.1, max_weight=0.35, target_volatility=0.25, rf=0.045
+sample: 2023-01-03 .. 2025-12-31 | 36 monthly periods
+
+             constraint  required                         actual status
+       weights sum to 1     = 1.0                       1.000000   Pass
+min single-asset weight >= 0.1000                  0.1000 (NVDA)   Pass
+max single-asset weight <= 0.3500                  0.3500 (META)   Pass
+      target volatility <= 0.2500 0.2819 (min achievable 0.2819) Review
+
+stress tests:
+- vol_band_0.12_0.13: infeasible | band=[0.12, 0.13] realised=n/a | no feasible portfolio within the vol band: minimum achievable annualised vol = 0.2819 > 0.1300
+
+buy-and-hold drift (initial -> terminal weights):
+ticker  initial  terminal
+  NVDA   0.5121    6.6790
+  META   0.0591    0.3149
+  TSLA   0.0675    0.2808
+  NFLX   0.2473    0.7862
+   AMD   0.1140    0.3812
+

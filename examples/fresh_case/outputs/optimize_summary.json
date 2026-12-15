@@ -1,0 +1,35 @@
+{
+  "optimizer_status": "vol_target_infeasible",
+  "n_monthly_periods": 36,
+  "sample_start": "2023-01-03",
+  "sample_end": "2025-12-31",
+  "constraints": {
+    "min_weight": 0.1,
+    "max_weight": 0.35,
+    "target_volatility": 0.25,
+    "risk_free_rate": 0.045
+  },
+  "optimized_realised_vol": 0.2819477915444164,
+  "min_vol_achievable": 0.2819477915444164,
+  "stress": {
+    "vol_band_0.12_0.13": {
+      "status": "infeasible",
+      "vol_band": [
+        0.12,
+        0.13
+      ],
+      "min_vol_achievable": 0.2819477915444164,
+      "min_vol_weights": {
+        "NVDA": 0.1,
+        "META": 0.35,
+        "TSLA": 0.1,
+        "NFLX": 0.35,
+        "AMD": 0.1
+      },
+      "message": "no feasible portfolio within the vol band: minimum achievable annualised vol = 0.2819 > 0.1300"
+    }
+  },
+  "metrics_markdown": "| portfolio    |   ann_return |   ann_vol |   sharpe |   max_weight |\n|:-------------|-------------:|----------:|---------:|-------------:|\n| Optimized    |       0.724  |    0.2819 |   1.9458 |       0.35   |\n| Equal-Weight |       0.8053 |    0.3199 |   1.896  |       0.2    |\n| Buy & Hold   |       1.0439 |    0.3779 |   1.9891 |       0.5121 |\n| NVDA         |       1.3538 |    0.4539 |   2.0566 |       1      |\n| META         |       0.7467 |    0.338  |   1.713  |       1      |\n| TSLA         |       0.6083 |    0.6388 |   0.9732 |       1      |\n| NFLX         |       0.4704 |    0.3431 |   1.1723 |       1      |\n| AMD          |       0.4956 |    0.5587 |   0.8885 |       1      |",
+  "weights_markdown": "|      |    0 |\n|:-----|-----:|\n| NVDA | 0.1  |\n| META | 0.35 |\n| TSLA | 0.1  |\n| NFLX | 0.35 |\n| AMD  | 0.1  |",
+  "feasibility_markdown": "| constraint              | required   | actual                         | status   |\n|:------------------------|:-----------|:-------------------------------|:---------|\n| weights sum to 1        | = 1.0      | 1.000000                       | Pass     |\n| min single-asset weight | >= 0.1000  | 0.1000 (NVDA)                  | Pass     |\n| max single-asset weight | <= 0.3500  | 0.3500 (META)                  | Pass     |\n| target volatility       | <= 0.2500  | 0.2819 (min achievable 0.2819) | Review   |"
+}

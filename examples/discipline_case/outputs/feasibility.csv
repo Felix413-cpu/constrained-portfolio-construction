@@ -1,0 +1,5 @@
+constraint,required,actual,status
+weights sum to 1,= 1.0,1.000000,Pass
+min single-asset weight,>= 0.0500,0.0500 (AMZN),Pass
+max single-asset weight,<= 0.2000,0.2000 (MSFT),Pass
+target volatility,<= 0.1800,0.1669,Pass

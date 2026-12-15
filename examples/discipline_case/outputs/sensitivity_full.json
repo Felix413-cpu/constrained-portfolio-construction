@@ -1,0 +1,156 @@
+[
+  {
+    "parameter": "risk_free_rate",
+    "value": 0.02,
+    "sharpe": 1.0261392178679358,
+    "ann_vol": 0.16685472309565388,
+    "weights": {
+      "AAPL": 0.15,
+      "MSFT": 0.2,
+      "GOOGL": 0.2,
+      "AMZN": 0.05,
+      "JPM": 0.2,
+      "XOM": 0.2
+    }
+  },
+  {
+    "parameter": "risk_free_rate",
+    "value": 0.03,
+    "sharpe": 0.9662068418795914,
+    "ann_vol": 0.1668547230956538,
+    "weights": {
+      "AAPL": 0.15,
+      "MSFT": 0.2,
+      "GOOGL": 0.2,
+      "AMZN": 0.05,
+      "JPM": 0.2,
+      "XOM": 0.2
+    }
+  },
+  {
+    "parameter": "risk_free_rate",
+    "value": 0.04,
+    "sharpe": 0.9062744658912458,
+    "ann_vol": 0.1668547230956538,
+    "weights": {
+      "AAPL": 0.15,
+      "MSFT": 0.2,
+      "GOOGL": 0.2,
+      "AMZN": 0.05,
+      "JPM": 0.2,
+      "XOM": 0.2
+    }
+  },
+  {
+    "parameter": "risk_free_rate",
+    "value": 0.05,
+    "sharpe": 0.8463420899029004,
+    "ann_vol": 0.1668547230956538,
+    "weights": {
+      "AAPL": 0.15,
+      "MSFT": 0.2,
+      "GOOGL": 0.2,
+      "AMZN": 0.05,
+      "JPM": 0.2,
+      "XOM": 0.2
+    }
+  },
+  {
+    "parameter": "min_weight",
+    "value": 0.02,
+    "sharpe": 0.9144303196751474,
+    "ann_vol": 0.1655569205998497,
+    "weights": {
+      "AAPL": 0.18,
+      "MSFT": 0.2,
+      "GOOGL": 0.2,
+      "AMZN": 0.02,
+      "JPM": 0.2,
+      "XOM": 0.2
+    }
+  },
+  {
+    "parameter": "min_weight",
+    "value": 0.05,
+    "sharpe": 0.9062744658912458,
+    "ann_vol": 0.1668547230956538,
+    "weights": {
+      "AAPL": 0.15,
+      "MSFT": 0.2,
+      "GOOGL": 0.2,
+      "AMZN": 0.05,
+      "JPM": 0.2,
+      "XOM": 0.2
+    }
+  },
+  {
+    "parameter": "min_weight",
+    "value": 0.1,
+    "sharpe": 0.8880580171161931,
+    "ann_vol": 0.16995063106616595,
+    "weights": {
+      "AAPL": 0.1,
+      "MSFT": 0.2,
+      "GOOGL": 0.2,
+      "AMZN": 0.1,
+      "JPM": 0.2,
+      "XOM": 0.2
+    }
+  },
+  {
+    "parameter": "max_weight",
+    "value": 0.2,
+    "sharpe": 0.9062744658912458,
+    "ann_vol": 0.1668547230956538,
+    "weights": {
+      "AAPL": 0.15,
+      "MSFT": 0.2,
+      "GOOGL": 0.2,
+      "AMZN": 0.05,
+      "JPM": 0.2,
+      "XOM": 0.2
+    }
+  },
+  {
+    "parameter": "max_weight",
+    "value": 0.3,
+    "sharpe": 1.0368013885297154,
+    "ann_vol": 0.17053243307605975,
+    "weights": {
+      "AAPL": 0.05,
+      "MSFT": 0.05,
+      "GOOGL": 0.2849,
+      "AMZN": 0.05,
+      "JPM": 0.2651,
+      "XOM": 0.3
+    }
+  },
+  {
+    "parameter": "max_weight",
+    "value": 0.4,
+    "sharpe": 1.0549789721823355,
+    "ann_vol": 0.1671177792753263,
+    "weights": {
+      "AAPL": 0.05,
+      "MSFT": 0.05,
+      "GOOGL": 0.2714,
+      "AMZN": 0.05,
+      "JPM": 0.1786,
+      "XOM": 0.4
+    }
+  },
+  {
+    "parameter": "max_weight",
+    "value": 0.5,
+    "sharpe": 1.055140108146478,
+    "ann_vol": 0.16704405354659185,
+    "weights": {
+      "AAPL": 0.05,
+      "MSFT": 0.05,
+      "GOOGL": 0.2701,
+      "AMZN": 0.05,
+      "JPM": 0.1697,
+      "XOM": 0.4102
+    }
+  }
+]

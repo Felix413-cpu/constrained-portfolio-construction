@@ -1,0 +1,7 @@
+ticker,optimized,equal_weight,delta,action
+AAPL,0.15,0.1667,-0.0167,sell
+MSFT,0.2,0.1667,0.0333,buy
+GOOGL,0.2,0.1667,0.0333,buy
+AMZN,0.05,0.1667,-0.1167,sell
+JPM,0.2,0.1667,0.0333,buy
+XOM,0.2,0.1667,0.0333,buy

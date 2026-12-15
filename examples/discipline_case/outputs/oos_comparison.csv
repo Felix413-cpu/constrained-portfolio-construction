@@ -1,0 +1,4 @@
+strategy,is_ann_return,is_ann_vol,is_sharpe,oos_ann_return,oos_ann_vol,oos_sharpe
+max-sharpe (in-sample fit),0.104704,0.213755,0.383252,0.275185,0.100602,2.091086
+equal-weight,0.083620,0.227727,0.287901,0.282154,0.112630,1.928222
+min-variance (in-sample fit),0.102285,0.212212,0.374469,0.290507,0.104701,2.129546

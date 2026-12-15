@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evidence 3 — Check agent: independent verification</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"SF Mono",Menlo,Consolas,monospace;background:#0f1216;color:#d7dce3;
+ padding:28px 30px;font-size:13px;line-height:1.55}
+h1{font-size:19px;color:#fff;margin-bottom:4px;letter-spacing:.2px}
+.sub{color:#8b96a5;font-size:12px;margin-bottom:18px}
+.bar{background:#1a1f27;border:1px solid #2a313c;border-radius:8px;padding:12px 16px;margin-bottom:16px}
+.bar .cmd{color:#7ee787;font-size:13px;font-family:inherit}
+.bar .cmd::before{content:"$ ";color:#5c6773}
+.bar .meta{color:#8b96a5;font-size:11px;margin-top:6px}
+h2{font-size:13px;color:#c9d1d9;margin:16px 0 8px;text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+pre{background:#0b0e12;border:1px solid #232a34;border-radius:6px;padding:12px 14px;
+ overflow-x:auto;font-size:12px;line-height:1.5;color:#c9d1d9;white-space:pre}
+table{border-collapse:collapse;width:100%;font-size:12px;background:#0b0e12;
+ border:1px solid #232a34;border-radius:6px;overflow:hidden}
+th{background:#161b22;color:#e6edf3;text-align:left;padding:7px 10px;font-weight:600;
+ border-bottom:1px solid #30363d}
+td{padding:6px 10px;border-bottom:1px solid #21262d;color:#adbac7}
+tr:last-child td{border-bottom:none}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+td.hl{color:#7ee787;font-weight:600}
+td.warn{color:#e3b341}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:6px}
+.kpi{background:#0b0e12;border:1px solid #232a34;border-radius:6px;padding:11px 13px}
+.kpi .k{color:#8b96a5;font-size:11px;margin-bottom:3px}
+.kpi .v{color:#fff;font-size:19px;font-weight:600}
+.kpi .v.g{color:#7ee787}.kpi .v.y{color:#e3b341}
+.foot{margin-top:18px;padding-top:10px;border-top:1px solid #232a34;color:#6e7681;font-size:11px}
+</style></head><body>
+<h1>Evidence 3 — Check agent: independent verification</h1><div class="sub">Actual run output &middot; Stage 4 of the WorkSwarm pipeline</div><div class="bar"><div class="cmd">python scripts/check.py --config data/config.json --outputs-dir outputs --report outputs/verification_report.md</div><div class="meta">Stage 4 &mdash; Check agent: independent recomputation from saved outputs, no import of optimize.py</div></div><div class="grid"><div class="kpi"><div class="k">Verdict</div><div class="v g">PASS</div></div><div class="kpi"><div class="k">Checks passed</div><div class="v g">12</div></div><div class="kpi"><div class="k">Random nudges probed</div><div class="v">40,000</div></div><div class="kpi"><div class="k">Improvements found</div><div class="v g">0</div></div></div><h2>Check table (outputs/verification_report.md)</h2><table><thead><tr><th>Check</th><th class='n'>Reference / expected</th><th class='n'>Actual</th><th>Status</th></tr></thead><tbody><tr><td>weights sum to 1</td><td class="n">= 1.0000</td><td class="n">1.000000</td><td class="hl">Pass</td></tr><tr><td>min single-asset weight</td><td class="n">&gt;= 0.0500</td><td class="n">0.0500</td><td class="hl">Pass</td></tr><tr><td>max single-asset weight</td><td class="n">&lt;= 0.3000</td><td class="n">0.3000</td><td class="hl">Pass</td></tr><tr><td>annualised volatility</td><td class="n">0.1705</td><td class="n">0.1705</td><td class="hl">Pass</td></tr><tr><td>annualised return (CAGR)</td><td class="n">0.2225</td><td class="n">0.2225</td><td class="hl">Pass</td></tr><tr><td>Sharpe ratio</td><td class="n">1.0368</td><td class="n">1.0368</td><td class="hl">Pass</td></tr><tr><td>target volatility</td><td class="n">&lt;= 0.1800</td><td class="n">0.1705</td><td class="hl">Pass</td></tr><tr><td>feasibility.csv agrees on volatility</td><td class="n">Pass</td><td class="n">Pass</td><td class="hl">Pass</td></tr><tr><td>equal-weight volatility</td><td class="n">0.1791</td><td class="n">0.1791</td><td class="hl">Pass</td></tr><tr><td>equal-weight Sharpe</td><td class="n">0.7894</td><td class="n">0.7894</td><td class="hl">Pass</td></tr><tr><td>optimised Sharpe &gt; 0 and &gt; simple heuristics</td><td class="n">&gt; max(equal 0.7894, inv-vol 0.8084)</td><td class="n">1.0368</td><td class="hl">Pass</td></tr><tr><td>no nearby feasible reallocation improves Sharpe</td><td class="n">&lt;= 1.0368</td><td class="n">best found=1.0368</td><td class="hl">Pass</td></tr></tbody></table><h2>Same data, same definitions</h2><pre>- equal-weight: ann. vol 0.1791, Sharpe 0.7894
+- inverse-volatility heuristic (clipped to the box): ann. vol 0.1743, Sharpe 0.8084
+- optimised: ann. vol 0.1705, Sharpe 1.0368
+- analytical long/short relaxation bound omitted: with sum(w)=1 and 0&lt;=w&lt;=hi, the relaxation bound does not dominate the long-only optimum (verified numerically), so it is not a valid test here.</pre><h2>Verdict</h2><pre>PASS
+
+The check agent imports nothing from optimize.py: it re-derives volatility,
+return, Sharpe and the benchmark from the saved files with plain NumPy,
+so an optimiser bug cannot hide behind a shared code path.</pre>
+<div class="foot">IEDA4000H &middot; Finance with AI Agents &middot; constrained portfolio construction &middot; all values regenerated by scripts/ and verified by scripts/check.py</div>
+</body></html>
