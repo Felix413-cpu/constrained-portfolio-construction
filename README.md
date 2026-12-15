@@ -1,4 +1,4 @@
-# Constrained Portfolio Construction &amp; Risk-Return Comparison
+# Constrained Portfolio Construction & Risk-Return Comparison
 
 A reproducible, independently verified workflow that builds a **maximum-Sharpe
 portfolio subject to hard constraints**, compares it against equal-weight and
@@ -93,7 +93,7 @@ at the 5% floor.
 |---|---:|---:|---:|---:|
 | **Optimized** | **22.25%** | **17.05%** | **1.04** | 30.0% |
 | Equal-Weight | 17.87% | 17.91% | 0.79 | 16.7% |
-| Buy &amp; Hold | 18.41% | 17.43% | 0.83 | 39.5% |
+| Buy & Hold | 18.41% | 17.43% | 0.83 | 39.5% |
 | AAPL | 11.13% | 25.19% | 0.38 | 100% |
 | MSFT | 10.54% | 22.46% | 0.38 | 100% |
 | GOOGL | 21.44% | 29.21% | 0.68 | 100% |
@@ -132,7 +132,7 @@ python scripts/run_all.py --config examples/fresh_case/config.json
 |---|---:|---:|---:|
 | Optimized (META 35%, NFLX 35%, NVDA/TSLA/AMD 10%) | 72.40% | 28.19% | 1.95 |
 | Equal-Weight | 80.53% | 31.99% | 1.90 |
-| Buy &amp; Hold | 104.39% | 37.79% | 1.99 |
+| Buy & Hold | 104.39% | 37.79% | 1.99 |
 
 **Verdict: `PASS with flagged constraint`** — with a 10% floor the minimum
 achievable volatility is 28.19%, above the 25% target, so the run is marked
