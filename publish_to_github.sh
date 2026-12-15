@@ -3,30 +3,31 @@
 #
 # Why this script exists
 # ---------------------
-# The WorkBuddy GitHub connector that was used to prepare this project is
-# installed with READ-ONLY scope on the GitHub App. Every write endpoint
-# returns HTTP 403 "Resource not accessible by integration":
+# The WorkBuddy GitHub connector that prepared this project is installed with
+# READ-ONLY scope on the GitHub App. Every write endpoint returns HTTP 403
+# "Resource not accessible by integration":
 #
-#   POST /user/repos            -> 403   (create_repository)
-#   POST /repos/{o}/{r}/forks   -> 403   (fork_repository)
-#   POST /repos/{o}/{r}/git/trees -> 403 (push_files)
-#   POST /repos/{o}/{r}/git/refs -> 403  (create_branch)
+#   POST /user/repos              -> 403  (create_repository)
+#   POST /repos/{o}/{r}/forks     -> 403  (fork_repository)
+#   POST /repos/{o}/{r}/git/trees -> 403  (push_files)
+#   POST /repos/{o}/{r}/git/refs  -> 403  (create_branch)
 #
 # Read endpoints work fine, which is why the repository could be inspected but
-# not written. No git credentials, SSH keys or `gh` CLI exist on this machine,
-# so the push must be done by a human being who is signed in to GitHub.
+# not written. No git credentials are stored on this machine, so the push has
+# to be done by a human being who is signed in to GitHub.
 #
 # Usage
 # -----
 #   1. On GitHub (signed in as Felix413-cpu), create an EMPTY public repository
 #      named:  constrained-portfolio-construction
-#      (do NOT tick "Add a README" — that creates a first commit on another
-#      branch and the push below will be rejected as non-fast-forward).
+#      (do NOT tick "Add a README" - that creates a first commit on another
+#      branch and the push below is rejected as non-fast-forward).
 #
 #   2. In this directory, run:
 #        ./publish_to_github.sh
 #
-# The script prints the resulting Repository URL and Commit URL.
+# The script asks for a Personal Access Token once, stores it in the macOS
+# keychain, pushes main, and prints the resulting Repository / Commit URLs.
 
 set -euo pipefail
 
@@ -44,23 +45,48 @@ fi
 echo "== local state =="
 git log --oneline -3
 echo
-git status --short
-echo "(an empty status above means everything is committed)"
+if [ -n "$(git status --porcelain)" ]; then
+  echo "warning: uncommitted changes are present:"
+  git status --short
+  echo "(they will NOT be pushed)"
+else
+  echo "working tree is clean - everything is committed"
+fi
 echo
 
 if git remote get-url origin >/dev/null 2>&1; then
   echo "origin already set to: $(git remote get-url origin)"
 else
-  echo "== adding remote =="
   git remote add origin "$REMOTE_URL"
   echo "origin -> $REMOTE_URL"
 fi
 echo
 
+# Make sure the token is available to git without storing it in the repo.
+if ! git credential-osxkeychain get <<EOF >/dev/null 2>&1
+protocol=https
+host=github.com
+EOF
+then
+  echo "== GitHub credentials =="
+  echo "Create a Personal Access Token at:"
+  echo "  https://github.com/settings/tokens/new"
+  echo "  - scope: 'repo' (public_repo is enough for a public repository)"
+  echo "  - expiration: any"
+  echo
+  printf "Paste the token (it is stored in your macOS keychain): "
+  read -r TOKEN
+  if [ -z "${TOKEN}" ]; then
+    echo "no token entered - aborting" >&2
+    exit 1
+  fi
+  printf 'protocol=https\nhost=github.com\nusername=%s\npassword=%s\n\n' \
+    "$GITHUB_USER" "$TOKEN" | git credential-osxkeychain store
+  echo "token stored in keychain"
+  echo
+fi
+
 echo "== pushing =="
-echo "If GitHub asks for credentials, use a Personal Access Token with the"
-echo "'repo' scope as the password (not your account password)."
-echo
 git push -u origin main
 
 HEAD_SHA="$(git rev-parse HEAD)"
