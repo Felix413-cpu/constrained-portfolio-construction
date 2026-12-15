@@ -61,15 +61,34 @@ def main() -> int:
         action="store_true",
         help="Skip figure/table generation (matplotlib).",
     )
+    ap.add_argument(
+        "--cache-dir",
+        default=None,
+        help="Optional directory with <TICKER>.csv price caches (offline mode). "
+             "Used by fetch_prices.py so the workflow can run without network access.",
+    )
+    ap.add_argument(
+        "--output-dir",
+        default=None,
+        help="Directory for the generated outputs "
+             "(default: an 'outputs' directory next to the config file).",
+    )
     args = ap.parse_args()
 
     config_path = Path(args.config).resolve()
     if not config_path.exists():
         raise SystemExit(f"[run_all] config not found: {config_path}")
 
-    # Output layout: <repo>/outputs for the base config, <config dir>/outputs for
-    # the packaged examples, so a fresh case never overwrites the base results.
-    out_dir = (config_path.parent.parent / "outputs").resolve()
+    # Output layout: the outputs directory sits next to the config file, so
+    #   data/config.json                -> <repo>/outputs
+    #   examples/fresh_case/config.json -> <repo>/examples/fresh_case/outputs
+    # A fresh case therefore never overwrites the base results. An explicit
+    # --output-dir always wins.
+    if args.output_dir:
+        out_dir = Path(args.output_dir).resolve()
+    else:
+        out_dir = (config_path.parent / "outputs").resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
     prices = out_dir / "prices_clean.csv"
     meta = out_dir / "prices_clean_metadata.json"
     figures_dir = (REPO_ROOT / "report" / "figures").resolve()
@@ -80,10 +99,13 @@ def main() -> int:
     print(f"[run_all] python    : {INTERPRETER}")
 
     # 1. Data agent
-    run([INTERPRETER, "scripts/fetch_prices.py",
-         "--config", str(config_path),
-         "--output", str(prices),
-         "--meta", str(meta)])
+    fetch_cmd = [INTERPRETER, "scripts/fetch_prices.py",
+                 "--config", str(config_path),
+                 "--output", str(prices),
+                 "--meta", str(meta)]
+    if args.cache_dir:
+        fetch_cmd += ["--cache-dir", str(args.cache_dir)]
+    run(fetch_cmd)
 
     # 2/3. Optimise agent + risk metrics
     run([INTERPRETER, "scripts/optimize.py",
@@ -104,10 +126,14 @@ def main() -> int:
          "--report", str(out_dir / "verification_report.md")])
 
     if not args.skip_figures:
+        # Figures for an example case are written next to that case's outputs so
+        # a fresh run never overwrites the base-case figures used in the report.
+        fig_dir = (figures_dir if out_dir == (REPO_ROOT / "outputs").resolve()
+                   else out_dir / "figures")
         run([INTERPRETER, "scripts/make_figures.py",
              "--config", str(config_path),
              "--outputs-dir", str(out_dir),
-             "--figures-dir", str(figures_dir)])
+             "--figures-dir", str(fig_dir)])
 
     summary = out_dir / "optimize_summary.json"
     if summary.exists():

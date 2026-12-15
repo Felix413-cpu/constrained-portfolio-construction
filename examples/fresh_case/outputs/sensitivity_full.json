@@ -1,0 +1,145 @@
+[
+  {
+    "parameter": "risk_free_rate",
+    "value": 0.02,
+    "sharpe": 2.1784899060660416,
+    "ann_vol": 0.32427401000858513,
+    "weights": {
+      "NVDA": 0.35,
+      "META": 0.35,
+      "TSLA": 0.1,
+      "NFLX": 0.1,
+      "AMD": 0.1
+    }
+  },
+  {
+    "parameter": "risk_free_rate",
+    "value": 0.03,
+    "sharpe": 2.1476517886364794,
+    "ann_vol": 0.3242740100085851,
+    "weights": {
+      "NVDA": 0.35,
+      "META": 0.35,
+      "TSLA": 0.1,
+      "NFLX": 0.1,
+      "AMD": 0.1
+    }
+  },
+  {
+    "parameter": "risk_free_rate",
+    "value": 0.04,
+    "sharpe": 2.1168136712069154,
+    "ann_vol": 0.32427401000858513,
+    "weights": {
+      "NVDA": 0.35,
+      "META": 0.35,
+      "TSLA": 0.1,
+      "NFLX": 0.1,
+      "AMD": 0.1
+    }
+  },
+  {
+    "parameter": "risk_free_rate",
+    "value": 0.05,
+    "sharpe": 2.085975553777353,
+    "ann_vol": 0.3242740100085851,
+    "weights": {
+      "NVDA": 0.35,
+      "META": 0.35,
+      "TSLA": 0.1,
+      "NFLX": 0.1,
+      "AMD": 0.1
+    }
+  },
+  {
+    "parameter": "min_weight",
+    "value": 0.02,
+    "sharpe": 2.1303577758623073,
+    "ann_vol": 0.31569086255675605,
+    "weights": {
+      "NVDA": 0.35,
+      "META": 0.35,
+      "TSLA": 0.0938,
+      "NFLX": 0.1862,
+      "AMD": 0.02
+    }
+  },
+  {
+    "parameter": "min_weight",
+    "value": 0.05,
+    "sharpe": 2.1253602904562063,
+    "ann_vol": 0.31718912103634045,
+    "weights": {
+      "NVDA": 0.35,
+      "META": 0.35,
+      "TSLA": 0.0882,
+      "NFLX": 0.1618,
+      "AMD": 0.05
+    }
+  },
+  {
+    "parameter": "min_weight",
+    "value": 0.1,
+    "sharpe": 2.1013946124921348,
+    "ann_vol": 0.3242740100085851,
+    "weights": {
+      "NVDA": 0.35,
+      "META": 0.35,
+      "TSLA": 0.1,
+      "NFLX": 0.1,
+      "AMD": 0.1
+    }
+  },
+  {
+    "parameter": "max_weight",
+    "value": 0.2,
+    "sharpe": 1.8959978518698712,
+    "ann_vol": 0.31992302443036674,
+    "weights": {
+      "NVDA": 0.2,
+      "META": 0.2,
+      "TSLA": 0.2,
+      "NFLX": 0.2,
+      "AMD": 0.2
+    }
+  },
+  {
+    "parameter": "max_weight",
+    "value": 0.3,
+    "sharpe": 2.077988726956942,
+    "ann_vol": 0.31088935016914176,
+    "weights": {
+      "NVDA": 0.3,
+      "META": 0.3,
+      "TSLA": 0.1,
+      "NFLX": 0.2,
+      "AMD": 0.1
+    }
+  },
+  {
+    "parameter": "max_weight",
+    "value": 0.4,
+    "sharpe": 2.104641806504226,
+    "ann_vol": 0.3321968394167239,
+    "weights": {
+      "NVDA": 0.4,
+      "META": 0.3,
+      "TSLA": 0.1,
+      "NFLX": 0.1,
+      "AMD": 0.1
+    }
+  },
+  {
+    "parameter": "max_weight",
+    "value": 0.5,
+    "sharpe": 2.104664073895846,
+    "ann_vol": 0.33297153824243747,
+    "weights": {
+      "NVDA": 0.4046,
+      "META": 0.2954,
+      "TSLA": 0.1,
+      "NFLX": 0.1,
+      "AMD": 0.1
+    }
+  }
+]

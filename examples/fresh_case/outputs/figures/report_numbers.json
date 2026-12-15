@@ -1,0 +1,320 @@
+{
+ "base": {
+  "weights_pct": {
+   "NVDA": 10.0,
+   "META": 35.0,
+   "TSLA": 10.0,
+   "NFLX": 35.0,
+   "AMD": 10.0
+  },
+  "metrics": {
+   "Optimized": {
+    "ann_return": 0.724004,
+    "ann_vol": 0.281948,
+    "sharpe": 1.945753,
+    "max_weight": 0.35
+   },
+   "Equal-Weight": {
+    "ann_return": 0.805305,
+    "ann_vol": 0.319923,
+    "sharpe": 1.895998,
+    "max_weight": 0.2
+   },
+   "Buy & Hold": {
+    "ann_return": 1.043893,
+    "ann_vol": 0.377872,
+    "sharpe": 1.989116,
+    "max_weight": 0.512139
+   },
+   "NVDA": {
+    "ann_return": 1.353824,
+    "ann_vol": 0.453927,
+    "sharpe": 2.05663,
+    "max_weight": 1.0
+   },
+   "META": {
+    "ann_return": 0.746654,
+    "ann_vol": 0.338011,
+    "sharpe": 1.712976,
+    "max_weight": 1.0
+   },
+   "TSLA": {
+    "ann_return": 0.608319,
+    "ann_vol": 0.638768,
+    "sharpe": 0.97319,
+    "max_weight": 1.0
+   },
+   "NFLX": {
+    "ann_return": 0.470358,
+    "ann_vol": 0.343117,
+    "sharpe": 1.172344,
+    "max_weight": 1.0
+   },
+   "AMD": {
+    "ann_return": 0.495573,
+    "ann_vol": 0.558699,
+    "sharpe": 0.88851,
+    "max_weight": 1.0
+   }
+  },
+  "trades": [
+   {
+    "ticker": "NVDA",
+    "optimized": 0.1,
+    "equal_weight": 0.2,
+    "delta": -0.1,
+    "action": "sell"
+   },
+   {
+    "ticker": "META",
+    "optimized": 0.35,
+    "equal_weight": 0.2,
+    "delta": 0.15,
+    "action": "buy"
+   },
+   {
+    "ticker": "TSLA",
+    "optimized": 0.1,
+    "equal_weight": 0.2,
+    "delta": -0.1,
+    "action": "sell"
+   },
+   {
+    "ticker": "NFLX",
+    "optimized": 0.35,
+    "equal_weight": 0.2,
+    "delta": 0.15,
+    "action": "buy"
+   },
+   {
+    "ticker": "AMD",
+    "optimized": 0.1,
+    "equal_weight": 0.2,
+    "delta": -0.1,
+    "action": "sell"
+   }
+  ],
+  "feasibility": [
+   {
+    "constraint": "weights sum to 1",
+    "required": "= 1.0",
+    "actual": "1.000000",
+    "status": "Pass"
+   },
+   {
+    "constraint": "min single-asset weight",
+    "required": ">= 0.1000",
+    "actual": "0.1000 (NVDA)",
+    "status": "Pass"
+   },
+   {
+    "constraint": "max single-asset weight",
+    "required": "<= 0.3500",
+    "actual": "0.3500 (META)",
+    "status": "Pass"
+   },
+   {
+    "constraint": "target volatility",
+    "required": "<= 0.2500",
+    "actual": "0.2819 (min achievable 0.2819)",
+    "status": "Review"
+   }
+  ],
+  "stress": {
+   "vol_band_0.12_0.13": {
+    "status": "infeasible",
+    "vol_band": [
+     0.12,
+     0.13
+    ],
+    "min_vol_achievable": 0.2819477915444164,
+    "min_vol_weights": {
+     "NVDA": 0.1,
+     "META": 0.35,
+     "TSLA": 0.1,
+     "NFLX": 0.35,
+     "AMD": 0.1
+    },
+    "message": "no feasible portfolio within the vol band: minimum achievable annualised vol = 0.2819 > 0.1300"
+   }
+  },
+  "n_months": 36,
+  "sample": [
+   "2023-01-03",
+   "2025-12-31"
+  ],
+  "min_vol_achievable": 0.2819477915444164
+ },
+ "sensitivity": [
+  {
+   "parameter": "risk_free_rate",
+   "value": 0.02,
+   "sharpe": 2.17849,
+   "ann_vol": 0.324274
+  },
+  {
+   "parameter": "risk_free_rate",
+   "value": 0.03,
+   "sharpe": 2.147652,
+   "ann_vol": 0.324274
+  },
+  {
+   "parameter": "risk_free_rate",
+   "value": 0.04,
+   "sharpe": 2.116814,
+   "ann_vol": 0.324274
+  },
+  {
+   "parameter": "risk_free_rate",
+   "value": 0.05,
+   "sharpe": 2.085976,
+   "ann_vol": 0.324274
+  },
+  {
+   "parameter": "min_weight",
+   "value": 0.02,
+   "sharpe": 2.130358,
+   "ann_vol": 0.315691
+  },
+  {
+   "parameter": "min_weight",
+   "value": 0.05,
+   "sharpe": 2.12536,
+   "ann_vol": 0.317189
+  },
+  {
+   "parameter": "min_weight",
+   "value": 0.1,
+   "sharpe": 2.101395,
+   "ann_vol": 0.324274
+  },
+  {
+   "parameter": "max_weight",
+   "value": 0.2,
+   "sharpe": 1.895998,
+   "ann_vol": 0.319923
+  },
+  {
+   "parameter": "max_weight",
+   "value": 0.3,
+   "sharpe": 2.077989,
+   "ann_vol": 0.310889
+  },
+  {
+   "parameter": "max_weight",
+   "value": 0.4,
+   "sharpe": 2.104642,
+   "ann_vol": 0.332197
+  },
+  {
+   "parameter": "max_weight",
+   "value": 0.5,
+   "sharpe": 2.104664,
+   "ann_vol": 0.332972
+  }
+ ],
+ "oos": [
+  {
+   "strategy": "max-sharpe (in-sample fit)",
+   "is_ann_return": 1.851881,
+   "is_ann_vol": 0.377229,
+   "is_sharpe": 2.953302,
+   "oos_ann_return": 0.595121,
+   "oos_ann_vol": 0.2829,
+   "oos_sharpe": 1.670578
+  },
+  {
+   "strategy": "equal-weight",
+   "is_ann_return": 1.539289,
+   "is_ann_vol": 0.407843,
+   "is_sharpe": 2.446782,
+   "oos_ann_return": 0.522193,
+   "oos_ann_vol": 0.257809,
+   "oos_sharpe": 1.622941
+  },
+  {
+   "strategy": "min-variance (in-sample fit)",
+   "is_ann_return": 1.379499,
+   "is_ann_vol": 0.325646,
+   "is_sharpe": 2.774674,
+   "oos_ann_return": 0.467455,
+   "oos_ann_vol": 0.24953,
+   "oos_sharpe": 1.517332
+  }
+ ],
+ "cost": [
+  {
+   "one_way_cost_bps": 5,
+   "one_way_turnover": 0.3,
+   "drag_on_initial_wealth": 0.00015,
+   "gross_cagr": 0.724004,
+   "net_cagr_year1": 0.723746
+  },
+  {
+   "one_way_cost_bps": 10,
+   "one_way_turnover": 0.3,
+   "drag_on_initial_wealth": 0.0003,
+   "gross_cagr": 0.724004,
+   "net_cagr_year1": 0.723487
+  },
+  {
+   "one_way_cost_bps": 20,
+   "one_way_turnover": 0.3,
+   "drag_on_initial_wealth": 0.0006,
+   "gross_cagr": 0.724004,
+   "net_cagr_year1": 0.72297
+  }
+ ],
+ "method": [
+  {
+   "method": "max-sharpe (primary)",
+   "ann_return": 0.936,
+   "ann_return_arith": 0.7264,
+   "ann_vol": 0.3243,
+   "sharpe": 2.1014,
+   "weights": {
+    "NVDA": 0.35,
+    "META": 0.35,
+    "TSLA": 0.1,
+    "NFLX": 0.1,
+    "AMD": 0.1
+   }
+  },
+  {
+   "method": "min-variance",
+   "ann_return": 0.724,
+   "ann_return_arith": 0.5936,
+   "ann_vol": 0.2819,
+   "sharpe": 1.9458,
+   "weights": {
+    "NVDA": 0.1,
+    "META": 0.35,
+    "TSLA": 0.1,
+    "NFLX": 0.35,
+    "AMD": 0.1
+   }
+  },
+  {
+   "method": "equal-weight",
+   "ann_return": 0.8053,
+   "ann_return_arith": 0.6516,
+   "ann_vol": 0.3199,
+   "sharpe": 1.896,
+   "weights": {
+    "NVDA": 0.2,
+    "META": 0.2,
+    "TSLA": 0.2,
+    "NFLX": 0.2,
+    "AMD": 0.2
+   }
+  }
+ ],
+ "fresh": {
+  "meta": null,
+  "weights_pct": {},
+  "metrics": null,
+  "feasibility": null,
+  "stress": null,
+  "min_vol_achievable": null
+ }
+}
